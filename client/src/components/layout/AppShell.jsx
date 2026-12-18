@@ -26,7 +26,7 @@ export default function AppShell() {
   }, [location.pathname])
 
   return (
-    <div className="min-h-screen bg-[#F5F4F0] text-[#141416]">
+    <div className="min-h-screen bg-stone-base text-ink">
       <div className="flex h-screen">
         <Sidebar mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
 
