@@ -39,16 +39,16 @@
 
 @layer base {
   :root{
-    --sp-bg: #F8FAFC;
-    --sp-text: #0F172A;
-    --sp-accent: #2563EB;
-    --sp-muted: #475569;
-    --sp-card: #ffffff;
-    --sp-border: #E2E8F0;
-    --sp-accent-2: #7C3AED;
-    --sp-green: #16A34A;
-    --sp-red: #DC2626;
-    --sp-amber: #D97706;
+    --sp-bg: #0b0e14;
+    --sp-text: #e2e8f0;
+    --sp-accent: #38bdf8;
+    --sp-muted: #94a3b8;
+    --sp-card: #111620;
+    --sp-border: #1e2636;
+    --sp-accent-2: #818cf8;
+    --sp-green: #22c55e;
+    --sp-red: #f43f5e;
+    --sp-amber: #f59e0b;
   }
 
   body {
