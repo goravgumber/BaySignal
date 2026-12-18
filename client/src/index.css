@@ -39,16 +39,16 @@
 
 @layer base {
   :root{
-    --sp-bg: #0b0e14;
-    --sp-text: #e2e8f0;
-    --sp-accent: #38bdf8;
-    --sp-muted: #94a3b8;
-    --sp-card: #111620;
-    --sp-border: #1e2636;
-    --sp-accent-2: #818cf8;
-    --sp-green: #22c55e;
-    --sp-red: #f43f5e;
-    --sp-amber: #f59e0b;
+    --sp-bg: #F5F4F0;
+    --sp-text: #141416;
+    --sp-accent: #1D4ED8;
+    --sp-muted: #52525B;
+    --sp-card: #FFFFFF;
+    --sp-border: #E4E4E7;
+    --sp-accent-2: #141416;
+    --sp-green: #15803D;
+    --sp-red: #B91C1C;
+    --sp-amber: #B45309;
   }
 
   body {
@@ -111,11 +111,6 @@
   .bg-dark-surface { background: var(--sp-card) !important; }
   .bg-dark-border { background: var(--sp-border) !important; }
   .border-dark-border { border-color: var(--sp-border) !important; }
-  .text-slate-300 { color: var(--sp-muted) !important; }
-  .text-slate-400 { color: rgba(100,116,139,0.9) !important; }
-  .text-slate-500 { color: rgba(100,116,139,0.8) !important; }
-  .text-slate-200 { color: rgba(100,116,139,0.7) !important; }
-  .text-white { color: var(--sp-text) !important; }
 
   /* Simple helpers for brand-like accents used across the app */
   .text-brand-cyan { color: var(--sp-accent) !important; }
