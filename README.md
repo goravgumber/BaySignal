@@ -6,6 +6,20 @@ An open-source **Edge Computing Smart Parking** platform built with **React**, *
 
 ![BaySignal Operator Portal](docs/screenshots/operator-portal.png)
 
+## Live Demo & Test Accounts
+
+Try the hosted sandbox at **[smartpark-client.onrender.com](https://smartpark-client.onrender.com)** using any of the role-based demo accounts below (shared sandbox password: `BaySignalOps@2026!`):
+
+| Role | Email | Access Scope |
+| :--- | :--- | :--- |
+| Platform Admin | `gorav@baysignal.dev` | Full facility control, Edge Nodes, Analytics, Revenue, CO2 Impact, ROI & Audit |
+| Facility Manager | `manager@baysignal.dev` | Bay Control, Reservations, Alerts, Analytics, Revenue, CO2 Impact |
+| Device Technician | `tech@baysignal.dev` | Edge Nodes & Camera Health, Alerts, Bay Control |
+| Gate Attendant | `attendant@baysignal.dev` | Bay Control, Reservations check-in / check-out, Alerts |
+| Commuter Driver | `driver@baysignal.dev` | Self-service Reservations & Digital Gate Pass |
+
+> Note: Render free-tier services sleep after inactivity; the first request may take ~30–45 seconds to wake up.
+
 ## Edge-to-Cloud Architecture
 
 Instead of streaming raw camera video to the cloud, BaySignal evaluates predefined bay Regions of Interest (`SLOT_ZONES`) at the facility edge and publishes compact, signed state deltas:
