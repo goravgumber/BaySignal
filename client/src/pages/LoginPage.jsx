@@ -46,55 +46,50 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 lg:grid lg:grid-cols-2">
-      <section className="flex min-h-[42vh] flex-col border-b border-slate-200 bg-slate-50 px-5 py-7 sm:px-10 lg:min-h-screen lg:border-b-0 lg:border-r lg:px-16 lg:py-10">
+    <main className="min-h-screen bg-[#0b0e14] text-slate-100 lg:grid lg:grid-cols-2">
+      <section className="flex min-h-[42vh] flex-col border-b border-[#1e2636] bg-[#0e131b] px-5 py-7 sm:px-10 lg:min-h-screen lg:border-b-0 lg:border-r lg:px-16 lg:py-10">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white"><Building2 size={21} /></span>
-          <span className="text-lg font-semibold tracking-tight">BaySignal</span>
-          <span className="border-l border-slate-300 pl-3 font-mono text-xs uppercase tracking-wider text-slate-500">Working name</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-400"><RadioTower size={20} /></span>
+          <span className="font-mono text-lg font-semibold tracking-tight text-slate-100">BaySignal</span>
+          <span className="border-l border-[#283244] pl-3 font-mono text-xs uppercase tracking-wider text-sky-400">Edge Parking Ops</span>
         </div>
 
         <div className="my-8 max-w-2xl lg:my-auto lg:py-12">
-          <p className="text-sm font-semibold text-blue-700">PARKING OPERATIONS</p>
-          <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">A clearer view of every visit and bay.</h1>
-          <p className="mt-3 max-w-xl text-base leading-7 text-slate-600">Sign in to manage your facility’s parking operations.</p>
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">Edge-to-Cloud Telemetry</p>
+          <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">Real-time bay occupancy and facility control.</h1>
+          <p className="mt-3 max-w-xl text-base leading-7 text-slate-400">Sign in to monitor edge sensor streams, bay availability, and reservations.</p>
 
-          <div className="mt-7 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950">
-            <span className="font-semibold">Target workflow concept</span>
-            <span className="ml-2 text-blue-900">Facility presence, bay occupancy and reservations are tracked as separate states.</span>
-          </div>
-
-          <ol className="mt-5 grid gap-3 sm:grid-cols-2">
-            {workflow.map(({ title, text, icon: Icon, tone }, index) => (
-              <li key={title} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${tone === 'blue' ? 'bg-blue-50 text-blue-700' : tone === 'violet' ? 'bg-violet-50 text-violet-700' : tone === 'green' ? 'bg-green-50 text-green-700' : 'bg-slate-100 text-slate-700'}`}>
-                  <Icon size={19} aria-hidden="true" />
+          <ol className="mt-8 grid gap-3 sm:grid-cols-2">
+            {workflow.map(({ title, text, icon: Icon }, index) => (
+              <li key={title} className="flex gap-3 rounded-xl border border-[#1e2636] bg-[#111620] p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-400">
+                  <Icon size={18} aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold">{index + 1}. {title}</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-600">{text}</p>
+                  <p className="text-sm font-semibold text-slate-100">{index + 1}. {title}</p>
+                  <p className="mt-1 text-xs leading-5 text-slate-400">{text}</p>
                 </div>
               </li>
             ))}
           </ol>
         </div>
 
-        <p className="text-xs text-slate-500">BaySignal is a provisional product name. Operations shown after sign-in depend on configured data sources.</p>
+        <p className="font-mono text-xs text-slate-500">BaySignal · Edge-computed occupancy with cryptographic device signing.</p>
       </section>
 
-      <section className="flex min-h-[58vh] items-center justify-center bg-white px-5 py-10 sm:px-10 lg:min-h-screen">
-        <div className="w-full max-w-md">
+      <section className="flex min-h-[58vh] items-center justify-center bg-[#0b0e14] px-5 py-10 sm:px-10 lg:min-h-screen">
+        <div className="w-full max-w-md rounded-2xl border border-[#1e2636] bg-[#111620] p-6 sm:p-8">
           <div className="mb-8 flex items-center justify-between">
-            <p className="font-semibold">BaySignal <span className="font-normal text-slate-500">Operator portal</span></p>
-            <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs text-slate-600">Facility access</span>
+            <p className="font-mono text-sm font-semibold text-slate-100">BaySignal <span className="font-normal text-slate-400">Operator Portal</span></p>
+            <span className="rounded-full border border-[#283244] bg-[#0b0e14] px-3 py-1 font-mono text-[11px] text-slate-400">RBAC Access</span>
           </div>
 
-          <h2 className="text-2xl font-semibold tracking-tight">Sign in to your account</h2>
-          <p className="mt-2 text-sm text-slate-600">Enter the operator credentials provided by your administrator.</p>
+          <h2 className="text-2xl font-semibold tracking-tight text-white">Sign in to your account</h2>
+          <p className="mt-2 text-sm text-slate-400">Enter the operator credentials provided by your administrator.</p>
 
           <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
             <div>
-              <label className="mb-2 block text-sm font-medium" htmlFor="email">Work email</label>
+              <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-400" htmlFor="email">Work email</label>
               <input
                 id="email"
                 type="email"
@@ -102,18 +97,18 @@ export default function LoginPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 required
-                className="min-h-12 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 text-sm outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                className="min-h-12 w-full rounded-lg border border-[#283244] bg-[#0b0e14] px-4 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-sky-500"
                 placeholder="name@organization.com"
               />
             </div>
 
             <div>
               <div className="mb-2 flex items-center justify-between">
-                <label className="text-sm font-medium" htmlFor="password">Password</label>
-                <span className="text-xs text-slate-500">Contact your administrator to reset it</span>
+                <label className="text-xs font-medium uppercase tracking-wider text-slate-400" htmlFor="password">Password</label>
+                <span className="text-xs text-slate-500">Contact admin to reset</span>
               </div>
               <div className="relative">
-                <LockKeyhole size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+                <LockKeyhole size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true" />
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
@@ -121,23 +116,23 @@ export default function LoginPage() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   required
-                  className="min-h-12 w-full rounded-lg border border-slate-300 bg-slate-50 py-3 pl-11 pr-12 text-sm outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                  className="min-h-12 w-full rounded-lg border border-[#283244] bg-[#0b0e14] py-3 pl-11 pr-12 text-sm text-slate-100 outline-none transition focus:border-sky-500"
                 />
-                <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100" aria-label={showPassword ? 'Hide password' : 'Show password'}>
+                <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 hover:bg-[#1a2230]" aria-label={showPassword ? 'Hide password' : 'Show password'}>
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
 
-            {error ? <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p> : null}
+            {error ? <p role="alert" className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">{error}</p> : null}
 
-            <button type="submit" disabled={submitting} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 disabled:cursor-wait disabled:opacity-70">
+            <button type="submit" disabled={submitting} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 font-semibold text-slate-950 transition hover:bg-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400 disabled:cursor-wait disabled:opacity-70">
               {submitting ? 'Signing in…' : 'Sign in to operations'}
               {!submitting ? <ArrowRight size={18} aria-hidden="true" /> : null}
             </button>
           </form>
 
-          <p className="mt-6 border-t border-slate-200 pt-5 text-xs leading-5 text-slate-500">Access is provided by invitation or administrator approval. Public account registration is not available.</p>
+          <p className="mt-6 border-t border-[#1e2636] pt-5 text-xs leading-5 text-slate-500">Access is provided by invitation or administrator approval.</p>
         </div>
       </section>
     </main>
