@@ -15,11 +15,10 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Register device modal
   const [showRegister, setShowRegister] = useState(false)
   const [facilityId, setFacilityId] = useState('')
   const [deviceCode, setDeviceCode] = useState('')
-  const [zone, setZone] = useState('Zone A · Main Deck')
+  const [zone, setZone] = useState('Zone A - Main Deck')
   const [submitting, setSubmitting] = useState(false)
 
   const canWriteDevices = user?.permissions?.includes('devices_write')
@@ -87,13 +86,10 @@ export default function AdminPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-700">
-            Edge Fleet &amp; Camera Health
-          </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#141416]">
-            Edge Nodes &amp; Ingestion Telemetry
+          <h1 className="text-2xl font-bold text-ink">
+            Edge nodes &amp; ingestion telemetry
           </h1>
-          <p className="mt-0.5 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-ink-muted">
             Raspberry Pi vision nodes and ANPR gate controllers publishing Ed25519-signed bay telemetry.
           </p>
         </div>
@@ -103,9 +99,9 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={openRegisterModal}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#141416] px-4 text-xs font-semibold text-white hover:bg-zinc-800"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-ink px-4 text-xs font-semibold text-ink-onDark hover:opacity-90"
             >
-              <Plus size={14} /> Register Edge Node
+              <Plus size={14} /> Register edge node
             </button>
           )}
           <button
@@ -113,7 +109,7 @@ export default function AdminPage() {
             onClick={loadDevices}
             aria-label="Refresh devices"
             disabled={loading}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 disabled:opacity-60"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-stone-border bg-stone-surface text-ink hover:bg-stone-muted disabled:opacity-60"
           >
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
           </button>
@@ -122,21 +118,21 @@ export default function AdminPage() {
 
       {/* Fleet Summary */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <div className="rounded-xl border border-zinc-200 bg-white p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Registered Nodes</p>
-          <p className="mt-1 text-2xl font-bold text-[#141416]">{stats.total}</p>
+        <div className="rounded-xl border border-stone-border bg-stone-surface p-4">
+          <p className="text-xs text-ink-muted">Registered nodes</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-ink">{stats.total}</p>
         </div>
-        <div className="rounded-xl border border-zinc-200 bg-white p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Online Stream</p>
-          <p className="mt-1 text-2xl font-bold text-emerald-600">{stats.online} / {stats.total}</p>
+        <div className="rounded-xl border border-stone-border bg-stone-surface p-4">
+          <p className="text-xs text-ink-muted">Online stream</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-emerald-700">{stats.online} / {stats.total}</p>
         </div>
-        <div className="rounded-xl border border-zinc-200 bg-white p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Fleet Avg CPU</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-[#141416]">{stats.avgCpu}%</p>
+        <div className="rounded-xl border border-stone-border bg-stone-surface p-4">
+          <p className="text-xs text-ink-muted">Fleet average CPU</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-ink">{stats.avgCpu}%</p>
         </div>
-        <div className="rounded-xl border border-zinc-200 bg-white p-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Thermal Avg</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-amber-600">{stats.avgTemp}°C</p>
+        <div className="rounded-xl border border-stone-border bg-stone-surface p-4">
+          <p className="text-xs text-ink-muted">Thermal average</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-amber-700">{stats.avgTemp}°C</p>
         </div>
       </div>
 
@@ -155,67 +151,67 @@ export default function AdminPage() {
       {loading && devices.length === 0 ? (
         <div className="grid gap-3 md:grid-cols-2">
           {[0, 1, 2, 3].map((item) => (
-            <div key={item} className="h-44 animate-pulse rounded-xl border border-zinc-200 bg-white" />
+            <div key={item} className="h-44 animate-pulse rounded-xl border border-stone-border bg-stone-surface" />
           ))}
         </div>
       ) : null}
 
       <div className="grid gap-4 lg:grid-cols-2">
         {devices.map((device) => (
-          <article key={device.id} className="rounded-xl border border-zinc-200 bg-white p-5 transition hover:border-zinc-300">
+          <article key={device.id} className="rounded-xl border border-stone-border bg-stone-surface p-5 transition-colors hover:border-zinc-300">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#141416] text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-ink text-ink-onDark">
                   <Router size={18} />
                 </span>
                 <div>
-                  <h2 className="font-mono text-sm font-bold text-[#141416]">{device.deviceCode}</h2>
-                  <p className="mt-0.5 text-xs text-zinc-500">{device.zone || 'Unassigned Zone'} · {device.ipAddress || 'DHCP Pending'}</p>
+                  <h2 className="font-mono text-sm font-bold text-ink">{device.deviceCode}</h2>
+                  <p className="mt-0.5 text-xs text-ink-muted">{device.zone || 'Unassigned Zone'} ({device.ipAddress || 'DHCP Pending'})</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-blue-700">
+                <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
                   <KeyRound size={10} /> Ed25519
                 </span>
-                <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${statusStyles[device.status] || statusStyles.MAINTENANCE}`}>
-                  {device.status}
+                <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusStyles[device.status] || statusStyles.MAINTENANCE}`}>
+                  {device.status[0] + device.status.slice(1).toLowerCase()}
                 </span>
               </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-3 gap-3 border-t border-zinc-100 pt-4">
+            <div className="mt-4 grid grid-cols-3 gap-3 border-t border-stone-border pt-4">
               <div>
-                <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                <div className="flex items-center justify-between text-xs text-ink-muted">
                   <span className="inline-flex items-center gap-1"><Cpu size={11} /> CPU</span>
-                  <span className="font-mono font-semibold text-[#141416]">{device.cpuPercent?.toFixed(1)}%</span>
+                  <span className="font-mono font-semibold text-ink">{device.cpuPercent?.toFixed(1)}%</span>
                 </div>
-                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
-                  <div className="h-full rounded-full bg-[#141416]" style={{ width: `${Math.min(100, device.cpuPercent || 0)}%` }} />
+                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-muted">
+                  <div className="h-full rounded-full bg-ink" style={{ width: `${Math.min(100, device.cpuPercent || 0)}%` }} />
                 </div>
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                <div className="flex items-center justify-between text-xs text-ink-muted">
                   <span>RAM</span>
-                  <span className="font-mono font-semibold text-[#141416]">{device.ramPercent?.toFixed(1)}%</span>
+                  <span className="font-mono font-semibold text-ink">{device.ramPercent?.toFixed(1)}%</span>
                 </div>
-                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
-                  <div className="h-full rounded-full bg-blue-600" style={{ width: `${Math.min(100, device.ramPercent || 0)}%` }} />
+                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-muted">
+                  <div className="h-full rounded-full bg-blue-700" style={{ width: `${Math.min(100, device.ramPercent || 0)}%` }} />
                 </div>
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                <div className="flex items-center justify-between text-xs text-ink-muted">
                   <span className="inline-flex items-center gap-1"><Thermometer size={11} /> Temp</span>
-                  <span className="font-mono font-semibold text-[#141416]">{device.temperature?.toFixed(1)}°C</span>
+                  <span className="font-mono font-semibold text-ink">{device.temperature?.toFixed(1)}°C</span>
                 </div>
-                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
-                  <div className="h-full rounded-full bg-amber-500" style={{ width: `${Math.min(100, device.temperature || 0)}%` }} />
+                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-muted">
+                  <div className="h-full rounded-full bg-amber-600" style={{ width: `${Math.min(100, device.temperature || 0)}%` }} />
                 </div>
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500">
+            <div className="mt-3 flex items-center justify-between text-xs text-ink-muted">
               <span>Ingestion: {device.ingestionEnabled ? 'Active' : 'Paused'}</span>
               <span>Last heartbeat: {device.lastPingAt ? new Date(device.lastPingAt).toLocaleString('en-IN') : 'N/A'}</span>
             </div>
@@ -226,26 +222,26 @@ export default function AdminPage() {
       {/* Register Modal */}
       {showRegister && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-2xl border border-stone-border bg-stone-surface p-6 shadow-xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#141416]">Register Edge Node</h2>
-              <button type="button" onClick={() => setShowRegister(false)} className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-100">
+              <h2 className="text-lg font-bold text-ink">Register edge node</h2>
+              <button type="button" onClick={() => setShowRegister(false)} className="rounded-lg p-1 text-ink-muted hover:bg-stone-muted">
                 <X size={18} />
               </button>
             </div>
             <form onSubmit={handleRegister} className="mt-4 space-y-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-zinc-700">Device Code</label>
-                <input required minLength={2} value={deviceCode} onChange={(e) => setDeviceCode(e.target.value)} placeholder="e.g., RPI-EDGE-03" className="h-10 w-full rounded-lg border border-zinc-200 px-3 font-mono text-sm uppercase" />
+                <label className="mb-1 block text-xs font-medium text-ink">Device code</label>
+                <input required minLength={2} value={deviceCode} onChange={(e) => setDeviceCode(e.target.value)} placeholder="e.g., RPI-EDGE-03" className="h-10 w-full rounded-lg border border-stone-border bg-stone-surface px-3 font-mono text-sm text-ink" />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-zinc-700">Assigned Zone</label>
-                <input required value={zone} onChange={(e) => setZone(e.target.value)} className="h-10 w-full rounded-lg border border-zinc-200 px-3 text-sm" />
+                <label className="mb-1 block text-xs font-medium text-ink">Assigned zone</label>
+                <input required value={zone} onChange={(e) => setZone(e.target.value)} className="h-10 w-full rounded-lg border border-stone-border bg-stone-surface px-3 text-sm text-ink" />
               </div>
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowRegister(false)} className="h-9 rounded-lg border border-zinc-200 px-4 text-xs font-medium text-zinc-600">Cancel</button>
-                <button type="submit" disabled={submitting} className="h-9 rounded-lg bg-[#141416] px-4 text-xs font-semibold text-white disabled:opacity-50">
-                  {submitting ? 'Registering...' : 'Register Node'}
+                <button type="button" onClick={() => setShowRegister(false)} className="h-9 rounded-lg border border-stone-border px-4 text-xs font-medium text-ink-muted">Cancel</button>
+                <button type="submit" disabled={submitting} className="h-9 rounded-lg bg-ink px-4 text-xs font-semibold text-ink-onDark disabled:opacity-50">
+                  {submitting ? 'Registering...' : 'Register node'}
                 </button>
               </div>
             </form>

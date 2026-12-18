@@ -4,47 +4,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          cyan: '#2563EB',
-          green: '#16A34A',
-          amber: '#D97706',
-          red: '#DC2626',
-          violet: '#7C3AED'
+        stone: {
+          base: 'var(--bs-bg)',
+          surface: 'var(--bs-surface)',
+          muted: 'var(--bs-surface-muted)',
+          border: 'var(--bs-border)',
+          dark: 'var(--bs-dark-surface)'
         },
-        dark: {
-          base: '#050B18',
-          surface: '#0A1628',
-          elevated: '#0F2040',
-          border: '#1A3050'
+        ink: {
+          DEFAULT: 'var(--bs-ink)',
+          muted: 'var(--bs-ink-muted)',
+          onDark: 'var(--bs-on-dark)'
+        },
+        signal: {
+          accent: 'var(--bs-accent)',
+          green: 'var(--bs-green)',
+          amber: 'var(--bs-amber)',
+          red: 'var(--bs-red)'
         }
       },
       fontFamily: {
-        orbitron: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace']
-      },
-      animation: {
-        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
-        float: 'float 3s ease-in-out infinite',
-        'slide-up': 'slideUp 0.3s ease-out',
-        'fade-in': 'fadeIn 0.2s ease-out'
-      },
-      keyframes: {
-        pulseGlow: {
-          '0%,100%': { boxShadow: '0 0 5px #00E5FF' },
-          '50%': { boxShadow: '0 0 25px #00E5FF, 0 0 50px #00E5FF33' }
-        },
-        float: {
-          '0%,100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-8px)' }
-        },
-        slideUp: {
-          from: { transform: 'translateY(10px)', opacity: 0 },
-          to: { transform: 'translateY(0)', opacity: 1 }
-        },
-        fadeIn: {
-          from: { opacity: 0 },
-          to: { opacity: 1 }
-        }
+        sans: ['var(--bs-font-sans)'],
+        mono: ['var(--bs-font-mono)']
       }
     }
   },

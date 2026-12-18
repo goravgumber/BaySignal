@@ -55,20 +55,20 @@ export default function Sidebar() {
     .toUpperCase()
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-r border-zinc-200 bg-white lg:flex">
-      <div className="flex items-center gap-3 border-b border-zinc-200 px-5 py-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#141416] text-white">
+    <aside className="hidden w-64 shrink-0 flex-col border-r border-stone-border bg-stone-surface lg:flex">
+      <div className="flex items-center gap-3 border-b border-stone-border px-5 py-4">
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-ink text-ink-onDark">
           <Radio size={18} />
         </div>
         <div>
-          <p className="text-sm font-bold tracking-tight text-[#141416]">BaySignal</p>
-          <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Edge Parking Ops</p>
+          <p className="text-sm font-bold text-ink">BaySignal</p>
+          <p className="text-xs text-ink-muted">Edge parking ops</p>
         </div>
       </div>
 
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5">
         <div>
-          <p className="mb-2 px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
+          <p className="mb-2 px-3 text-xs font-medium text-ink-muted">
             Operations
           </p>
           <div className="space-y-1">
@@ -81,8 +81,8 @@ export default function Sidebar() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#141416] text-white'
-                        : 'text-zinc-600 hover:bg-zinc-100 hover:text-[#141416]'
+                        ? 'bg-ink text-ink-onDark'
+                        : 'text-ink-muted hover:bg-stone-muted hover:text-ink'
                     }`
                   }
                 >
@@ -96,8 +96,8 @@ export default function Sidebar() {
 
         {intelVisible.length > 0 && (
           <div>
-            <p className="mb-2 px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
-              Intelligence &amp; Hardware
+            <p className="mb-2 px-3 text-xs font-medium text-ink-muted">
+              Intelligence &amp; hardware
             </p>
             <div className="space-y-1">
               {intelVisible.map((item) => {
@@ -109,8 +109,8 @@ export default function Sidebar() {
                     className={({ isActive }) =>
                       `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-[#141416] text-white'
-                          : 'text-zinc-600 hover:bg-zinc-100 hover:text-[#141416]'
+                          ? 'bg-ink text-ink-onDark'
+                          : 'text-ink-muted hover:bg-stone-muted hover:text-ink'
                       }`
                     }
                   >
@@ -124,20 +124,20 @@ export default function Sidebar() {
         )}
       </nav>
 
-      <div className="border-t border-zinc-200 p-4">
+      <div className="border-t border-stone-border p-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-100 font-mono text-xs font-semibold text-[#141416]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-muted text-xs font-semibold text-ink">
             {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold text-[#141416]">{user?.name || 'Operator'}</p>
-            <p className="truncate font-mono text-[10px] text-zinc-500">{user?.roleLabel || user?.role || 'Session'}</p>
+            <p className="truncate text-xs font-semibold text-ink">{user?.name || 'Operator'}</p>
+            <p className="truncate text-xs text-ink-muted">{user?.roleLabel || user?.role || 'Session'}</p>
           </div>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-stone-border bg-stone-base px-3 py-2 text-xs font-medium text-ink transition-colors hover:bg-stone-muted"
         >
           <LogOut size={13} />
           <span>Sign out</span>
