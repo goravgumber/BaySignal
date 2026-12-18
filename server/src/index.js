@@ -23,6 +23,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js'
 import { prisma } from './db.js'
 import { installSocketAccess } from './socketAccess.js'
 import { logDiagnostic, logProcessError } from './safeLogging.js'
+import { bootstrapInitialWorkspace } from './bootstrapWorkspace.js'
 
 process.on('uncaughtException', (err) => logProcessError('uncaught_exception', err))
 process.on('unhandledRejection', (err) => logProcessError('unhandled_rejection', err))
@@ -141,6 +142,7 @@ async function startServer() {
 
   await prisma.$connect()
   console.info('Database connection established.')
+  await bootstrapInitialWorkspace(prisma)
 
   httpServer.listen(PORT, () => {
     console.info(`BaySignal server listening on port ${PORT}`)
