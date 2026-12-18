@@ -253,8 +253,10 @@ export default function MapOverviewPage() {
               </div>
             ))}
           </div>
-          <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-zinc-100">
-            <div className="h-full rounded-full bg-gradient-to-r from-emerald-600 via-amber-500 to-red-600 transition-all duration-500" style={{ width: `${occupancyPct}%` }} />
+          <div className="mt-4 flex h-2 w-full overflow-hidden rounded-full bg-zinc-100">
+            <div className="h-full bg-emerald-600 transition-all duration-500" style={{ width: `${totalCount ? ((summary.available ?? count('AVAILABLE')) / totalCount) * 100 : 0}%` }} />
+            <div className="h-full bg-red-600 transition-all duration-500" style={{ width: `${totalCount ? (occupiedCount / totalCount) * 100 : 0}%` }} />
+            <div className="h-full bg-amber-500 transition-all duration-500" style={{ width: `${totalCount ? ((summary.reserved ?? count('RESERVED')) / totalCount) * 100 : 0}%` }} />
           </div>
         </section>
       ) : null}
@@ -348,10 +350,11 @@ export default function MapOverviewPage() {
                         ) : null}
                       </div>
 
-                      <div
-                        className="rounded-xl border border-zinc-200 bg-[#EAE8E1] p-4 transition-transform duration-300"
-                        style={view === '3d' ? { transform: 'perspective(1200px) rotateX(14deg)', transformOrigin: 'center center', boxShadow: '0 14px 0 #D4D0C5, 0 22px 32px rgba(20,20,22,0.08)' } : undefined}
-                      >
+                      <div className={view === '3d' ? 'px-2 pb-6 pt-1' : ''}>
+                        <div
+                          className="rounded-xl border border-zinc-200 bg-[#EAE8E1] p-4 transition-transform duration-300"
+                          style={view === '3d' ? { transform: 'perspective(1200px) rotateX(12deg)', transformOrigin: 'center center', boxShadow: '0 12px 0 #D4D0C5, 0 20px 28px rgba(20,20,22,0.08)' } : undefined}
+                        >
                         {/* Top Bay Row */}
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                           {topRow.map((slot) => <BayCard key={slot.id} slot={slot} is3d={view === '3d'} selected={selectedSlot?.id === slot.id} onClick={() => setSelectedSlot(slot)} />)}
@@ -372,6 +375,7 @@ export default function MapOverviewPage() {
                             {bottomRow.map((slot) => <BayCard key={slot.id} slot={slot} is3d={view === '3d'} selected={selectedSlot?.id === slot.id} onClick={() => setSelectedSlot(slot)} />)}
                           </div>
                         ) : null}
+                        </div>
                       </div>
                     </section>
                   )
@@ -454,9 +458,17 @@ function BayCard({ slot, is3d, selected, onClick }) {
         <span className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium ${meta.className}`}>{meta.label}</span>
       </div>
       <div className={`mx-auto my-2.5 flex h-12 w-11 items-center justify-center rounded-lg border ${
-        available ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : occupied ? 'border-red-200 bg-red-100 text-red-700' : 'border-amber-200 bg-amber-100 text-amber-800'
+        available ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : occupied ? 'border-red-200 bg-red-100/80 text-red-700' : 'border-amber-200 bg-amber-100 text-amber-800'
       }`}>
-        {occupied ? <CarFront size={24} strokeWidth={1.9} aria-hidden="true" /> : <Icon size={18} aria-hidden="true" />}
+        {occupied ? (
+          <svg width="24" height="36" viewBox="0 0 24 36" fill="none" aria-hidden="true">
+            <rect x="3" y="2" width="18" height="32" rx="5" fill="#B91C1C" />
+            <rect x="5" y="7" width="14" height="7" rx="2" fill="#FECACA" />
+            <rect x="5" y="22" width="14" height="5" rx="1.5" fill="#FCA5A5" />
+            <rect x="5" y="2" width="4" height="2" rx="1" fill="#FEF08A" />
+            <rect x="15" y="2" width="4" height="2" rx="1" fill="#FEF08A" />
+          </svg>
+        ) : <Icon size={18} aria-hidden="true" />}
       </div>
       <p className="text-center font-mono text-[11px] text-zinc-600">
         {available ? 'Open stall' : occupied ? 'Vehicle parked' : state === 'RESERVED' ? 'Held' : 'Check'}
