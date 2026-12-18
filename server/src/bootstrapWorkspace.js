@@ -80,4 +80,40 @@ export async function bootstrapInitialWorkspace(prisma) {
       }
     }
   }
+
+  // Ensure demo role accounts (if registered) are linked to the default facility
+  const defaultFacility = await prisma.facility.findFirst({
+    where: { organizationId: { not: null } },
+    select: { id: true, organizationId: true }
+  })
+  if (defaultFacility?.organizationId) {
+    const roleMappings = [
+      { email: 'manager@baysignal.dev', membershipRole: 'FACILITY_MANAGER', facilityRole: 'FACILITY_MANAGER' },
+      { email: 'tech@baysignal.dev', membershipRole: 'DEVICE_TECHNICIAN', facilityRole: 'DEVICE_TECHNICIAN' },
+      { email: 'attendant@baysignal.dev', membershipRole: 'ATTENDANT', facilityRole: 'ATTENDANT' }
+    ]
+    for (const mapping of roleMappings) {
+      const u = await prisma.user.findUnique({ where: { email: mapping.email }, select: { id: true } })
+      if (!u) continue
+      const membership = await prisma.organizationMembership.upsert({
+        where: { organizationId_userId: { organizationId: defaultFacility.organizationId, userId: u.id } },
+        update: { role: mapping.membershipRole, status: 'ACTIVE' },
+        create: {
+          organizationId: defaultFacility.organizationId,
+          userId: u.id,
+          role: mapping.membershipRole,
+          status: 'ACTIVE'
+        }
+      })
+      await prisma.facilityAccess.upsert({
+        where: { membershipId_facilityId: { membershipId: membership.id, facilityId: defaultFacility.id } },
+        update: { role: mapping.facilityRole },
+        create: {
+          membershipId: membership.id,
+          facilityId: defaultFacility.id,
+          role: mapping.facilityRole
+        }
+      })
+    }
+  }
 }
