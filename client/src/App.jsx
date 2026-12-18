@@ -8,6 +8,10 @@ const MapOverviewPage = lazy(() => import('./pages/MapOverviewPage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 const AlertsPage = lazy(() => import('./pages/AlertsPage'))
 const ReservationsPage = lazy(() => import('./pages/ReservationsPage'))
+const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage'))
+const RevenuePage = lazy(() => import('./pages/RevenuePage'))
+const EnvironmentPage = lazy(() => import('./pages/EnvironmentPage'))
+const RoiCalibrationPage = lazy(() => import('./pages/RoiCalibrationPage'))
 
 function RouteLoading() {
   return <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-600">Loading your workspace…</div>
@@ -79,12 +83,12 @@ export default function App() {
             <Route path="/dashboard" element={<AppShell />}>
               <Route index element={<Navigate to="map" replace />} />
               <Route path="map" element={<RequirePermission permission="operations_read"><MapOverviewPage /></RequirePermission>} />
-              <Route path="analytics" element={<RequirePermission permission="analytics_read"><DataUnavailablePage feature="Analytics" /></RequirePermission>} />
-              <Route path="environment" element={<RequirePermission permission="analytics_read"><DataUnavailablePage feature="Environmental report" /></RequirePermission>} />
+              <Route path="analytics" element={<RequirePermission permission="analytics_read"><AnalyticsPage /></RequirePermission>} />
+              <Route path="environment" element={<RequirePermission permission="analytics_read"><EnvironmentPage /></RequirePermission>} />
               <Route path="reservations" element={<RequirePermission permission="reservations_read" allowDriver><ReservationsPage /></RequirePermission>} />
-              <Route path="revenue" element={<RequirePermission permission="finance_read"><DataUnavailablePage feature="Revenue" /></RequirePermission>} />
+              <Route path="revenue" element={<RequirePermission permission="finance_read"><RevenuePage /></RequirePermission>} />
               <Route path="alerts" element={<RequirePermission permission="alerts_read"><AlertsPage /></RequirePermission>} />
-              <Route path="ai" element={<RequirePermission permission="analytics_read"><DataUnavailablePage feature="Forecast" /></RequirePermission>} />
+              <Route path="ai" element={<RequirePermission permission="analytics_read"><RoiCalibrationPage /></RequirePermission>} />
               <Route path="admin" element={<RequirePermission permission="devices_read"><AdminPage /></RequirePermission>} />
             </Route>
           </Route>
