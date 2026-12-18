@@ -244,7 +244,7 @@ export default function VoiceAssistant() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-5 left-4 z-50 md:left-[272px]">
       {open ? (
         <div className="glass-card mb-3 w-[320px] translate-y-0 border border-brand-cyan/30 p-3 shadow-2xl shadow-brand-cyan/15 transition-transform duration-300">
           <div className="mb-2 flex items-center justify-between">
