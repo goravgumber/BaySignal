@@ -5,13 +5,14 @@ import Header from './Header'
 import VoiceAssistant from '../voice/VoiceAssistant'
 
 const titleMap = {
-  '/dashboard/map': 'Parking operations',
-  '/dashboard/analytics': 'Analytics',
-  '/dashboard/environment': 'Environment',
-  '/dashboard/reservations': 'Reservations',
-  '/dashboard/revenue': 'Revenue',
-  '/dashboard/alerts': 'Alerts',
-  '/dashboard/admin': 'Admin Panel'
+  '/dashboard/map': 'Spatial Bay Control',
+  '/dashboard/analytics': 'Occupancy Analytics',
+  '/dashboard/environment': 'CO2 & Environmental Impact',
+  '/dashboard/reservations': 'Reservations & Digital Pass',
+  '/dashboard/revenue': 'Revenue & Tariff Yield',
+  '/dashboard/alerts': 'Alerts & Incident Queue',
+  '/dashboard/ai': 'ROI Calibration & Gate Audit',
+  '/dashboard/admin': 'Edge Nodes & Camera Health'
 }
 
 export default function AppShell() {
