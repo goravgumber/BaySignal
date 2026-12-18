@@ -132,12 +132,18 @@ process.on('SIGTERM', () => gracefulShutdown('SIGTERM'))
 process.on('SIGINT', () => gracefulShutdown('SIGINT'))
 
 async function startServer() {
-  validateRuntimeConfig(config)
+  try {
+    validateRuntimeConfig(config)
+  } catch (configError) {
+    console.error(`Configuration error: ${configError.message}`)
+    throw configError
+  }
+
   await prisma.$connect()
   console.info('Database connection established.')
 
   httpServer.listen(PORT, () => {
-    console.info(`SmartPark server listening on port ${PORT}`)
+    console.info(`BaySignal server listening on port ${PORT}`)
   })
 }
 
